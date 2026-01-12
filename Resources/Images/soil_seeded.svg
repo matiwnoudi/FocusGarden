@@ -1,0 +1,10 @@
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Seeded Soil -->
+  <rect width="100" height="100" fill="#5D4037" rx="10"/>
+  <rect x="10" y="10" width="80" height="80" fill="#6D4C41" rx="8" opacity="0.5"/>
+  <!-- Seed below surface -->
+  <ellipse cx="50" cy="60" rx="8" ry="10" fill="#8B4513"/>
+  <ellipse cx="50" cy="58" rx="5" ry="6" fill="#A0522D" opacity="0.6"/>
+  <!-- Disturbed soil texture -->
+  <path d="M 30 55 Q 50 50 70 55" stroke="#4E342E" stroke-width="2" fill="none" opacity="0.4"/>
+</svg>

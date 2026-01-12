@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FocusGarden.Views.GardenPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FocusGarden.ViewModels"
+             xmlns:models="clr-namespace:FocusGarden.Models"
+             x:DataType="viewmodels:GardenViewModel"
+             Title="🌻 My Focus Garden">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        
+        <!-- Full-screen Background Image -->
+        <Image Grid.RowSpan="3"
+               Source="garden_background.png"
+               Aspect="AspectFill"
+               Opacity="0.3" />
+        
+        <!-- Header with Coin Display -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              Padding="20,15"
+              Margin="0,0,0,10">
+            
+            <!-- Title -->
+            <Label Grid.Column="0"
+                   Text="🌻 My Focus Garden"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#2D5016"
+                   VerticalOptions="Center">
+                <Label.Shadow>
+                    <Shadow Brush="White"
+                            Offset="2,2"
+                            Radius="8"
+                            Opacity="0.9" />
+                </Label.Shadow>
+            </Label>
+            
+            <!-- Coin Badge -->
+            <Frame Grid.Column="1"
+                   BackgroundColor="#FFD700"
+                   CornerRadius="20"
+                   Padding="12,8"
+                   HasShadow="True"
+                   VerticalOptions="Center">
+                <Frame.Shadow>
+                    <Shadow Brush="Black"
+                            Offset="3,3"
+                            Radius="10"
+                            Opacity="0.4" />
+                </Frame.Shadow>
+                <HorizontalStackLayout Spacing="6">
+                    <Label Text="💰"
+                           FontSize="20"
+                           VerticalOptions="Center" />
+                    <Label Text="{Binding TotalCoins}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#8B4513"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Frame>
+        </Grid>
+
+        <!-- Garden Plot (3x3 Grid with Images) -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Padding="15">
+                
+                <!-- Help Text -->
+                <Frame BackgroundColor="#2D5016"
+                       CornerRadius="15"
+                       Padding="12,8"
+                       HasShadow="True"
+                       Opacity="0.9"
+                       HorizontalOptions="Center">
+                    <Label Text="💡 Tap empty soil to plant • Tap plants to water &amp; grow"
+                           FontSize="12"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                </Frame>
+                
+                <!-- Natural Garden Plot -->
+                <Frame BackgroundColor="#6B4423"
+                       CornerRadius="30"
+                       Padding="20"
+                       HasShadow="True"
+                       HorizontalOptions="Center"
+                       Opacity="0.92">
+                    <Frame.Shadow>
+                        <Shadow Brush="Black"
+                                Offset="6,6"
+                                Radius="18"
+                                Opacity="0.6" />
+                    </Frame.Shadow>
+                    
+                    <CollectionView ItemsSource="{Binding GardenSlots}"
+                                   SelectionMode="None"
+                                   HorizontalOptions="Center">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical"
+                                            Span="3"
+                                            HorizontalItemSpacing="18"
+                                            VerticalItemSpacing="18" />
+                        </CollectionView.ItemsLayout>
+                        
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:GardenSlot">
+                                <Grid WidthRequest="100"
+                                      HeightRequest="100">
+                                    <!-- Clickable Image Slot -->
+                                    <ImageButton Source="{Binding SlotImageSource}"
+                                                Aspect="AspectFit"
+                                                CornerRadius="15"
+                                                BackgroundColor="Transparent"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:GardenViewModel}}, Path=SlotTappedCommand}"
+                                                CommandParameter="{Binding .}"
+                                                Pressed="OnSlotPressed"
+                                                Released="OnSlotReleased" />
+                                    
+                                    <!-- Growth Stage Indicator -->
+                                    <Frame IsVisible="{Binding IsPlanted}"
+                                           BackgroundColor="#2D5016"
+                                           CornerRadius="8"
+                                           Padding="6,3"
+                                           HasShadow="False"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Start"
+                                           Margin="0,5,0,0">
+                                        <Label Text="{Binding GrowthStatusText}"
+                                               FontSize="9"
+                                               TextColor="White"
+                                               FontAttributes="Bold" />
+                                    </Frame>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Inventory Bar -->
+        <Frame Grid.Row="2"
+               BackgroundColor="#2D5016"
+               CornerRadius="25,25,0,0"
+               Padding="15,12"
+               HasShadow="True"
+               Opacity="0.95"
+               Margin="-20,0,-20,0">
+            <Frame.Shadow>
+                <Shadow Brush="Black"
+                        Offset="0,-5"
+                        Radius="15"
+                        Opacity="0.5" />
+            </Frame.Shadow>
+            
+            <VerticalStackLayout Spacing="10">
+                <!-- Inventory Header -->
+                <HorizontalStackLayout Spacing="8"
+                                      HorizontalOptions="Center">
+                    <Label Text="📦"
+                           FontSize="18"
+                           VerticalOptions="Center" />
+                    <Label Text="Quick Inventory"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                
+                <!-- Inventory Items Horizontal Scroll -->
+                <ScrollView Orientation="Horizontal"
+                           HorizontalScrollBarVisibility="Never"
+                           HeightRequest="75"
+                           IsVisible="{Binding HasItems}">
+                    <FlexLayout Direction="Row"
+                               JustifyContent="Start"
+                               AlignItems="Center"
+                               BindableLayout.ItemsSource="{Binding MyGardenItems}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:InventoryItem">
+                                <Frame BackgroundColor="#4A6741"
+                                       CornerRadius="15"
+                                       Padding="10"
+                                       HasShadow="True"
+                                       Margin="5,0">
+                                    <Frame.Shadow>
+                                        <Shadow Brush="Black"
+                                                Offset="2,2"
+                                                Radius="6"
+                                                Opacity="0.4" />
+                                    </Frame.Shadow>
+                                    
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding Icon}"
+                                               FontSize="36"
+                                               VerticalOptions="Center" />
+                                        <VerticalStackLayout Spacing="3"
+                                                            VerticalOptions="Center">
+                                            <Label Text="{Binding Name}"
+                                                   FontSize="12"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="1"
+                                                   WidthRequest="90" />
+                                            <Frame BackgroundColor="#FFD700"
+                                                   CornerRadius="8"
+                                                   Padding="6,2"
+                                                   HasShadow="False"
+                                                   HorizontalOptions="Start">
+                                                <Label Text="{Binding QuantityDisplay}"
+                                                       FontSize="11"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#8B4513" />
+                                            </Frame>
+                                        </VerticalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </ScrollView>
+                
+                <!-- Empty Inventory State -->
+                <VerticalStackLayout Spacing="8"
+                                    IsVisible="{Binding IsEmpty}"
+                                    Padding="5">
+                    <Label Text="Empty inventory! Buy seeds from the shop."
+                           FontSize="12"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           Opacity="0.8" />
+                    
+                    <Button Text="🛒 Go to Shop"
+                            Command="{Binding GoToShopCommand}"
+                            BackgroundColor="#FFD700"
+                            TextColor="#8B4513"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            Padding="20,8"
+                            HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                
+                <!-- Back Button -->
+                <Button Text="⬅️ Back to Main"
+                        Command="{Binding BackCommand}"
+                        BackgroundColor="#4A6741"
+                        TextColor="White"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        Padding="0,10"
+                        Margin="0,5,0,0" />
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,6 @@
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Seed (Tohum) -->
+  <ellipse cx="100" cy="120" rx="30" ry="40" fill="#8B4513" stroke="#654321" stroke-width="3"/>
+  <ellipse cx="100" cy="115" rx="15" ry="20" fill="#A0522D" opacity="0.5"/>
+</svg>
+

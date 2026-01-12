@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FocusGarden.Views.LoginPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FocusGarden.ViewModels"
+             x:DataType="viewmodels:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F5DC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="40"
+                             Spacing="25"
+                             VerticalOptions="Center">
+            
+            <!-- Header -->
+            <VerticalStackLayout Spacing="10"
+                                 Margin="0,0,0,30">
+                <Label Text="🌱"
+                       FontSize="80"
+                       HorizontalOptions="Center" />
+                <Label Text="Hoş Geldin!"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="#2D5016"
+                       HorizontalOptions="Center" />
+                <Label Text="Hesabına giriş yap"
+                       FontSize="16"
+                       TextColor="#7F8C8D"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Email Input -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="📧 Email"
+                           FontSize="14"
+                           TextColor="#7F8C8D" />
+                    <Entry Text="{Binding Email}"
+                           Placeholder="ornek@email.com"
+                           Keyboard="Email"
+                           FontSize="16"
+                           TextColor="#2D5016" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Password Input -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="🔒 Şifre"
+                           FontSize="14"
+                           TextColor="#7F8C8D" />
+                    <Entry Text="{Binding Password}"
+                           Placeholder="Şifrenizi girin"
+                           IsPassword="True"
+                           FontSize="16"
+                           TextColor="#2D5016" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Login Button -->
+            <Button x:Name="LoginButton"
+                    Text="Giriş Yap"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="#228B22"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="0,18"
+                    Margin="0,20,0,0"
+                    Pressed="OnLoginButtonPressed" />
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                              IsVisible="{Binding IsLoading}"
+                              Color="#228B22"
+                              HeightRequest="40" />
+
+            <!-- Register Link -->
+            <HorizontalStackLayout Spacing="5"
+                                  HorizontalOptions="Center"
+                                  Margin="0,20,0,0">
+                <Label Text="Hesabın yok mu?"
+                       FontSize="14"
+                       TextColor="#7F8C8D"
+                       VerticalOptions="Center" />
+                <Label Text="Kayıt Ol"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#228B22"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToRegisterCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+            <!-- Back to Welcome -->
+            <Button Text="⬅️ Geri"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext}"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="#7F8C8D"
+                    FontSize="16"
+                    Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

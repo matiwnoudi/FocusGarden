@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FocusGarden.Views.ShopPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FocusGarden.ViewModels"
+             x:DataType="viewmodels:ShopViewModel"
+             Title="🛒 Market"
+             BackgroundColor="#F5F5DC">
+
+    <Grid RowDefinitions="Auto,*,Auto" 
+          Padding="20"
+          RowSpacing="20">
+        
+        <!-- Header: Coin Balance -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#FFD700"
+               CornerRadius="20"
+               Padding="20,15"
+               HasShadow="True">
+            <HorizontalStackLayout Spacing="15"
+                                   HorizontalOptions="Center">
+                <Label Text="💰"
+                       FontSize="32"
+                       VerticalOptions="Center" />
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Mevcut Bakiye"
+                           FontSize="14"
+                           TextColor="#8B4513"
+                           HorizontalOptions="Center" />
+                    <Label Text="{Binding TotalCoins, StringFormat='{0} Coin'}"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#8B4513"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <!-- Shop Items List -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="15"
+                                 Padding="0,10">
+                <Label Text="🌟 Satın Alınabilir Ürünler"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#2D5016"
+                       Margin="0,0,0,10" />
+                
+                <CollectionView ItemsSource="{Binding ShopItems}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:ShopItem">
+                            <Frame BackgroundColor="White"
+                                   CornerRadius="15"
+                                   Padding="15"
+                                   HasShadow="True"
+                                   Margin="0,5">
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="15"
+                                      RowSpacing="5">
+                                    
+                                    <!-- Icon -->
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Icon}"
+                                           FontSize="48"
+                                           VerticalOptions="Center" />
+                                    
+                                    <!-- Info -->
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center"
+                                                         Spacing="4">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="18"
+                                               FontAttributes="Bold"
+                                               TextColor="#2D5016" />
+                                        <Label Text="{Binding Description}"
+                                               FontSize="14"
+                                               TextColor="#7F8C8D" />
+                                        <Label Text="{Binding Price, StringFormat='💰 {0} Coin'}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#228B22"
+                                               Margin="0,4,0,0" />
+                                    </VerticalStackLayout>
+                                    
+                                    <!-- Purchase Button -->
+                                    <Button Grid.Column="2"
+                                            Text="Satın Al"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ShopViewModel}}, Path=PurchaseCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#228B22"
+                                            TextColor="White"
+                                            FontSize="14"
+                                            FontAttributes="Bold"
+                                            CornerRadius="10"
+                                            Padding="20,10"
+                                            VerticalOptions="Center" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Back Button -->
+        <Button Grid.Row="2"
+                Text="⬅️ Ana Sayfaya Dön"
+                Command="{Binding BackCommand}"
+                BackgroundColor="#808080"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="15"
+                Padding="0,15" />
+
+    </Grid>
+
+</ContentPage>

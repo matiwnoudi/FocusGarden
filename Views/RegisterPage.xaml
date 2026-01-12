@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FocusGarden.Views.RegisterPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FocusGarden.ViewModels"
+             x:DataType="viewmodels:RegisterViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F5DC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="40"
+                             Spacing="20"
+                             VerticalOptions="Center">
+            
+            <!-- Header -->
+            <VerticalStackLayout Spacing="10"
+                                 Margin="0,0,0,20">
+                <Label Text="✨"
+                       FontSize="80"
+                       HorizontalOptions="Center" />
+                <Label Text="Aramıza Katıl!"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="#2D5016"
+                       HorizontalOptions="Center" />
+                <Label Text="Yeni hesap oluştur"
+                       FontSize="16"
+                       TextColor="#7F8C8D"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Full Name Input -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="👤 Ad Soyad"
+                           FontSize="14"
+                           TextColor="#7F8C8D" />
+                    <Entry Text="{Binding FullName}"
+                           Placeholder="Ad Soyadınız"
+                           FontSize="16"
+                           TextColor="#2D5016" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Email Input -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="📧 Email"
+                           FontSize="14"
+                           TextColor="#7F8C8D" />
+                    <Entry Text="{Binding Email}"
+                           Placeholder="ornek@email.com"
+                           Keyboard="Email"
+                           FontSize="16"
+                           TextColor="#2D5016" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Password Input -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="🔒 Şifre"
+                           FontSize="14"
+                           TextColor="#7F8C8D" />
+                    <Entry Text="{Binding Password}"
+                           Placeholder="Şifrenizi belirleyin"
+                           IsPassword="True"
+                           FontSize="16"
+                           TextColor="#2D5016" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Confirm Password Input -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="🔒 Şifre Tekrar"
+                           FontSize="14"
+                           TextColor="#7F8C8D" />
+                    <Entry Text="{Binding ConfirmPassword}"
+                           Placeholder="Şifrenizi tekrar girin"
+                           IsPassword="True"
+                           FontSize="16"
+                           TextColor="#2D5016" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Register Button -->
+            <Button x:Name="RegisterButton"
+                    Text="Kayıt Ol"
+                    Command="{Binding RegisterCommand}"
+                    BackgroundColor="#228B22"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="0,18"
+                    Margin="0,10,0,0" />
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                              IsVisible="{Binding IsLoading}"
+                              Color="#228B22"
+                              HeightRequest="40" />
+
+            <!-- Login Link -->
+            <HorizontalStackLayout Spacing="5"
+                                  HorizontalOptions="Center"
+                                  Margin="0,15,0,0">
+                <Label Text="Zaten hesabın var mı?"
+                       FontSize="14"
+                       TextColor="#7F8C8D"
+                       VerticalOptions="Center" />
+                <Label Text="Giriş Yap"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#228B22"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+            <!-- Back to Welcome -->
+            <Button Text="⬅️ Geri"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="#7F8C8D"
+                    FontSize="16"
+                    Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

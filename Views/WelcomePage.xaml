@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FocusGarden.Views.WelcomePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FocusGarden.ViewModels"
+             x:DataType="viewmodels:WelcomeViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F5DC">
+
+    <Grid RowDefinitions="2*,*"
+          Padding="40">
+        
+        <!-- Logo and Slogan Section -->
+        <VerticalStackLayout Grid.Row="0"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="30">
+            
+            <!-- Logo/Plant Visual -->
+            <Border x:Name="LogoBorder"
+                    BackgroundColor="Transparent"
+                    Stroke="#228B22"
+                    StrokeThickness="4"
+                    StrokeShape="RoundRectangle 30"
+                    Padding="30"
+                    WidthRequest="200"
+                    HeightRequest="200"
+                    HorizontalOptions="Center"
+                    Scale="0.5"
+                    Opacity="0">
+                <Label Text="🌱"
+                       FontSize="120"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+            
+            <!-- App Name -->
+            <Label x:Name="AppNameLabel"
+                   Text="Focus Garden"
+                   FontSize="42"
+                   FontAttributes="Bold"
+                   TextColor="#2D5016"
+                   HorizontalOptions="Center"
+                   Opacity="0" />
+            
+            <!-- Slogan -->
+            <Label x:Name="SloganLabel"
+                   Text="Odaklan, Kazan, Büyüt"
+                   FontSize="20"
+                   TextColor="#228B22"
+                   FontAttributes="Italic"
+                   HorizontalOptions="Center"
+                   Opacity="0" />
+        </VerticalStackLayout>
+
+        <!-- Buttons Section -->
+        <VerticalStackLayout Grid.Row="1"
+                             VerticalOptions="End"
+                             Spacing="15"
+                             Padding="0,0,0,20">
+            
+            <Button x:Name="LoginButton"
+                    Text="🔑 Giriş Yap"
+                    Command="{Binding GoToLoginCommand}"
+                    BackgroundColor="#228B22"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    CornerRadius="20"
+                    Padding="0,20"
+                    HorizontalOptions="Fill"
+                    TranslationY="100"
+                    Opacity="0" />
+            
+            <Button x:Name="RegisterButton"
+                    Text="✨ Kayıt Ol"
+                    Command="{Binding GoToRegisterCommand}"
+                    BackgroundColor="#2D5016"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    CornerRadius="20"
+                    Padding="0,20"
+                    HorizontalOptions="Fill"
+                    TranslationY="100"
+                    Opacity="0" />
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

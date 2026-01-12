@@ -1,0 +1,19 @@
+<svg width="400" height="800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sky to Grass Background -->
+  <defs>
+    <linearGradient id="skyGrass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#B0E57C;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#90EE90;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7CCD7C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="800" fill="url(#skyGrass)"/>
+  <!-- Decorative clouds -->
+  <ellipse cx="80" cy="60" rx="30" ry="15" fill="white" opacity="0.6"/>
+  <ellipse cx="100" cy="55" rx="25" ry="12" fill="white" opacity="0.6"/>
+  <ellipse cx="320" cy="100" rx="35" ry="18" fill="white" opacity="0.5"/>
+  <!-- Decorative grass blades -->
+  <path d="M 50 700 Q 55 680 50 660" stroke="#2E7D32" stroke-width="2" fill="none" opacity="0.3"/>
+  <path d="M 350 720 Q 355 700 350 680" stroke="#2E7D32" stroke-width="2" fill="none" opacity="0.3"/>
+</svg>

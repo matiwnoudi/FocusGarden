@@ -1,0 +1,11 @@
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sprout Stage -->
+  <rect width="100" height="100" fill="#5D4037" rx="10"/>
+  <rect x="10" y="60" width="80" height="35" fill="#6D4C41" rx="5"/>
+  <!-- Stem -->
+  <rect x="46" y="45" width="8" height="25" fill="#4CAF50" rx="2"/>
+  <!-- Leaves -->
+  <ellipse cx="42" cy="45" rx="12" ry="9" fill="#81C784"/>
+  <ellipse cx="58" cy="48" rx="10" ry="8" fill="#81C784"/>
+  <circle cx="50" cy="42" r="4" fill="#66BB6A"/>
+</svg>

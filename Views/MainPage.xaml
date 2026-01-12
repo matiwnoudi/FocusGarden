@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FocusGarden.Views.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FocusGarden.ViewModels"
+             x:DataType="viewmodels:MainViewModel"
+             Title="Focus Garden"
+             BackgroundColor="#F5F5DC">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" 
+          Padding="30"
+          RowSpacing="20">
+        
+        <!-- Top Bar: Total Coins and Buttons -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,Auto,*,Auto"
+              ColumnSpacing="8"
+              Margin="0,0,0,10">
+            
+            <!-- Garden Button -->
+            <Button x:Name="GardenButton"
+                    Grid.Column="0"
+                    Text="🌻"
+                    Command="{Binding GoToGardenCommand}"
+                    BackgroundColor="#2E8B57"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="15,10"
+                    HorizontalOptions="Start" />
+            
+            <!-- Shop Button -->
+            <Button x:Name="ShopButton"
+                    Grid.Column="1"
+                    Text="🛒"
+                    Command="{Binding GoToShopCommand}"
+                    BackgroundColor="#228B22"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="15,10"
+                    HorizontalOptions="Start" />
+            
+            <!-- Total Coins Display -->
+            <Frame Grid.Column="3"
+                   BackgroundColor="#FFD700"
+                   CornerRadius="20"
+                   Padding="15,10"
+                   HasShadow="True">
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="💰"
+                           FontSize="24"
+                           VerticalOptions="Center" />
+                    <Label Text="{Binding TotalCoins}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#8B4513"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Frame>
+        </Grid>
+        
+        <!-- Timer Display Section -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Spacing="20"
+                                 Padding="0,10">
+                
+                <!-- Plant Growth Visualization -->
+                <Border BackgroundColor="Transparent"
+                        Stroke="#2D5016"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="20"
+                        WidthRequest="200"
+                        HeightRequest="200"
+                        HorizontalOptions="Center">
+                    <Grid>
+                        <!-- Plant Image Display -->
+                        <Image Source="{Binding CurrentPlantImage}"
+                               WidthRequest="160"
+                               HeightRequest="160"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+                
+                <!-- Plant Stage Name -->
+                <Label Text="{Binding PlantStageText}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#2D5016"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+                
+                <!-- SLIDER - SÜRE SEÇİMİ (Timer'ın ÜSTÜNDE) -->
+                <Frame BackgroundColor="#E8F5E9"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="True"
+                       HorizontalOptions="Fill"
+                       Margin="20,10">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="⏱️ Odaklanma Süresi"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#2D5016"
+                               HorizontalOptions="Center" />
+                        
+                        <Slider Minimum="10"
+                                Maximum="120"
+                                Value="{Binding SelectedMinutes, Mode=TwoWay}"
+                                MinimumTrackColor="#2E8B57"
+                                MaximumTrackColor="#CCCCCC"
+                                ThumbColor="#FFD700"
+                                HorizontalOptions="Fill" />
+                        
+                        <Label Text="{Binding SelectedMinutes, StringFormat='Süre: {0:F0} Dakika'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2E8B57"
+                               HorizontalOptions="Center" />
+                        
+                        <Label Text="{Binding EstimatedCoinsText}"
+                               FontSize="14"
+                               TextColor="#DAA520"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+                
+                <!-- Remaining Time Label (BÜYÜK SAYAÇ) -->
+                <Label Text="{Binding RemainingTime}"
+                       FontSize="64"
+                       FontAttributes="Bold"
+                       TextColor="#2D5016"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,10,0,10" />
+                
+                <!-- Progress Bar -->
+                <ProgressBar Progress="{Binding Progress}"
+                            ProgressColor="ForestGreen"
+                            BackgroundColor="#E8E8E8"
+                            HeightRequest="8"
+                            HorizontalOptions="Fill"
+                            WidthRequest="300"
+                            Margin="0,5,0,10" />
+                
+                <!-- Completion Message -->
+                <Frame IsVisible="{Binding IsCompleted}"
+                       BackgroundColor="#228B22"
+                       CornerRadius="15"
+                       Padding="15,8"
+                       HorizontalOptions="Center"
+                       HasShadow="True"
+                       Margin="0,10,0,0">
+                    <Label Text="{Binding CompletionMessage}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Control Buttons -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="20"
+              HorizontalOptions="Fill">
+            
+            <!-- Başlat Button -->
+            <Button x:Name="StartButton"
+                    Grid.Column="0"
+                    Text="🌱 Başlat"
+                    Command="{Binding StartCommand}"
+                    BackgroundColor="#228B22"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="0,18" />
+            
+            <!-- Durdur Button -->
+            <Button x:Name="StopButton"
+                    Grid.Column="1"
+                    Text="⏸ Durdur"
+                    Command="{Binding StopCommand}"
+                    BackgroundColor="#FFA500"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="0,18"
+                    IsEnabled="{Binding IsRunning}" />
+            
+            <!-- Sıfırla Button -->
+            <Button x:Name="ResetButton"
+                    Grid.Column="2"
+                    Text="🔄 Sıfırla"
+                    Command="{Binding ResetCommand}"
+                    BackgroundColor="#808080"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="0,18" />
+        </Grid>
+        
+        <!-- Info Footer -->
+        <Label Grid.Row="3"
+               Text="💡 Her 1 dakika odaklanma = 10 Coin"
+               FontSize="14"
+               TextColor="#7F8C8D"
+               HorizontalOptions="Center"
+               Margin="0,10,0,0" />
+
+    </Grid>
+
+</ContentPage>
+
