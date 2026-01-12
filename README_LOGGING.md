@@ -1,6 +1,6 @@
-# 📋 FocusGarden - Log Dosyası Kullanımı
+FocusGarden - Log Dosyası Kullanımı
 
-## 📍 Log Dosyası Konumu
+Log Dosyası Konumu
 
 Log dosyası şu konumda oluşturulur:
 ```
@@ -12,9 +12,9 @@ Tam yol örneği:
 C:\Users\[KullanıcıAdı]\AppData\Local\FocusGarden\app_debug.log
 ```
 
-## 🔍 VS Code'da Log Dosyasını Görüntüleme
+VS Code'da Log Dosyasını Görüntüleme
 
-### Yöntem 1: Quick Open (Hızlı Açma)
+Yöntem 1: Quick Open (Hızlı Açma)
 1. `Ctrl + P` tuşlarına basın
 2. Log dosyası yolunu yapıştırın:
    ```
@@ -22,7 +22,7 @@ C:\Users\[KullanıcıAdı]\AppData\Local\FocusGarden\app_debug.log
    ```
 3. Enter'a basın
 
-### Yöntem 2: Terminal'den Görüntüleme
+Yöntem 2: Terminal'den Görüntüleme
 ```powershell
 # Son 50 satırı göster
 Get-Content "$env:LOCALAPPDATA\FocusGarden\app_debug.log" -Tail 50
@@ -34,13 +34,13 @@ Get-Content "$env:LOCALAPPDATA\FocusGarden\app_debug.log"
 Get-Content "$env:LOCALAPPDATA\FocusGarden\app_debug.log" -Wait -Tail 20
 ```
 
-### Yöntem 3: VS Code Terminal'den
+Yöntem 3: VS Code Terminal'den
 VS Code terminalinde şu komutu çalıştırın:
 ```powershell
 code "$env:LOCALAPPDATA\FocusGarden\app_debug.log"
 ```
 
-## 📊 Log Formatı
+Log Formatı
 
 Her log satırı şu formatta:
 ```
@@ -56,19 +56,19 @@ Her log satırı şu formatta:
   StackTrace: ...
 ```
 
-## 🎯 Log Seviyeleri
+Log Seviyeleri
 
 - **INFO**: Normal bilgilendirme mesajları
 - **WARN**: Uyarı mesajları
 - **ERROR**: Hata mesajları (Exception detayları ile)
 
-## 🧹 Log Dosyasını Temizleme
+Log Dosyasını Temizleme
 
 ```powershell
 Remove-Item "$env:LOCALAPPDATA\FocusGarden\app_debug.log" -ErrorAction SilentlyContinue
 ```
 
-## 💡 İpuçları
+İpuçları
 
 1. **Canlı Takip**: Uygulama çalışırken log dosyasını açık tutun ve `-Wait` parametresi ile canlı takip edin
 2. **Filtreleme**: PowerShell'de belirli hataları filtrelemek için:
